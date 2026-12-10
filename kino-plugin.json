@@ -1,7 +1,7 @@
 {
   "id": "animeav1-revamp",
   "name": "AnimeAV1 Revamp",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "apiVersion": 20,
   "author": "LifReizei (Revamp by Mumei)",
   "description": "Anime en español latino y subtitulado desde animeav1.com. Catálogo completo, búsqueda, calendario de estrenos vía AniList.",
@@ -16,7 +16,8 @@
     "browse",
     "search",
     "episodes",
-    "resolve"
+    "resolve",
+    "screen"
   ],
   "hosts": [
     "animeav1.com",
