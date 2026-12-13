@@ -1,0 +1,103 @@
+{
+  "id": "animeav1-dynamic",
+  "name": "AnimeAV1 Dynamic",
+  "version": "7.0.0",
+  "apiVersion": 37,
+  "author": "LifReizei (Revamp by Mumei)",
+  "description": "Anime en español latino y subtitulado. Sistema Release/Dev dinámico con fallback automático.",
+  "langs": ["es"],
+  "nsfw": false,
+  "discoverable": true,
+  "entry": "plugin.js",
+  "color": "#00E5FF",
+  "section": { "label": "AnimeAV1 Dynamic" },
+  "screen": {
+    "label": "AnimeAV1 Dynamic",
+    "labelEn": "AnimeAV1 Dynamic",
+    "icon": "movie",
+    "menuOpens": "screen",
+    "opensFrom": ["menu", "settings"],
+    "settingsButton": { "label": "Abrir plugin", "labelEn": "Open plugin" },
+    "settingsIn": "both"
+  },
+  "categories": ["anime"],
+  "capabilities": ["home", "browse", "search", "episodes", "resolve", "screen"],
+  "browser": true,
+  "hosts": [
+    "animeav1.com", "cdn.animeav1.com", "tioanime.com",
+    "graphql.anilist.co", "*.anilist.co",
+    "image.tmdb.org", "api.themoviedb.org",
+    "voe.sx", "*.voe.sx",
+    "mp4upload.com", "*.mp4upload.com",
+    "yourupload.com", "*.yourupload.com",
+    "vidcache.net", "*.vidcache.net",
+    "streamtape.com", "tapecontent.net", "*.tapecontent.net",
+    "mixdrop.co", "mixdrop.to", "dood.watch", "doodstream.com", "dood.la",
+    "filemoon.to", "filemoon.sx", "bysekoze.com",
+    "ok.ru", "odnoklassniki.ru", "savefiles.com", "streamhls.to", "luluvdo.com", "lulustream.com",
+    "raw.githubusercontent.com",
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com",
+    "codeload.github.com"
+  ],
+  "settings": [
+    {
+      "key": "version_channel",
+      "label": "Canal de actualización",
+      "labelEn": "Update channel",
+      "type": "select",
+      "default": "release",
+      "options": [
+        { "value": "release", "label": "Release (estable)", "labelEn": "Release (stable)" },
+        { "value": "dev", "label": "Dev (pruebas)", "labelEn": "Dev (testing)" }
+      ]
+    },
+    {
+      "key": "device_profile",
+      "label": "Dispositivo",
+      "labelEn": "Device profile",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto (Detección)", "labelEn": "Auto (Detect)" },
+        { "value": "tv", "label": "TV / Box", "labelEn": "TV / Box" },
+        { "value": "mobile", "label": "Celular", "labelEn": "Mobile" },
+        { "value": "pc", "label": "PC", "labelEn": "PC" },
+        { "value": "custom", "label": "Manual", "labelEn": "Manual" }
+      ]
+    },
+    {
+      "key": "audio",
+      "label": "Audio / Subtítulos",
+      "labelEn": "Audio / Subtitles",
+      "type": "select",
+      "default": "sub",
+      "options": [
+        { "value": "sub", "label": "Solo subtitulado", "labelEn": "Subtitled only" },
+        { "value": "dub", "label": "Solo doblado (latino)", "labelEn": "Dubbed (latin) only" },
+        { "value": "dub-sub", "label": "Doblado, o sub si no hay", "labelEn": "Dubbed, or sub if none" }
+      ]
+    },
+    {
+      "key": "servidor",
+      "label": "Servidor preferido",
+      "labelEn": "Preferred server",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Automático (recomendado)", "labelEn": "Automatic (recommended)" },
+        { "value": "voe", "label": "Voe", "labelEn": "Voe" },
+        { "value": "upnshare", "label": "UPNShare", "labelEn": "UPNShare" },
+        { "value": "mp4upload", "label": "MP4Upload", "labelEn": "MP4Upload" },
+        { "value": "mixdrop", "label": "MixDrop", "labelEn": "MixDrop" }
+      ]
+    }
+  ],
+  "profiles": {
+    "tv":     { "audio": "dub-sub", "servidor": "upnshare",  "precache_limit_mb": 100, "force_hls": true },
+    "mobile": { "audio": "sub",     "servidor": "mp4upload", "precache_limit_mb": 20,  "force_hls": false },
+    "pc":     { "audio": "sub",     "servidor": "auto",      "precache_limit_mb": 50,  "force_hls": true }
+  },
+  "icon": "icon.png"
+}
